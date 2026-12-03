@@ -6,7 +6,7 @@ export const ALLOWED_FAKE_CARDS = [
         masked: '•••• •••• •••• 0001',
         expiry: '12/28',
         cvv: '424',
-        holder: 'TARIQ AL-MANSOOR',
+        holder: 'ABDULRAHMAN HUSSAIN',
         gradient: 'from-blue-600 via-indigo-700 to-slate-900'
     },
     {
@@ -16,7 +16,7 @@ export const ALLOWED_FAKE_CARDS = [
         masked: '•••• •••• •••• 0002',
         expiry: '09/29',
         cvv: '888',
-        holder: 'NADIA HADDAD',
+        holder: 'HANNA HADDAD',
         gradient: 'from-rose-600 via-amber-600 to-slate-900'
     },
     {
@@ -26,7 +26,7 @@ export const ALLOWED_FAKE_CARDS = [
         masked: '•••• •••••• 0003',
         expiry: '06/28',
         cvv: '1004',
-        holder: 'DEVON PATEL',
+        holder: 'KAIS KAMEL',
         gradient: 'from-emerald-600 via-teal-700 to-slate-900'
     }
 ];
