@@ -99,18 +99,16 @@ export const DICT = {
 
         // Fake Card Checkout
         buyWithFakeCard: "Fake Card Checkout (Demo)",
-        fakeCardBadge: "Simulated Demo Payment • Specific Fake Cards Only",
-        allowedCardsHint: "Use one of our approved fake cards below:",
+        fakeCardBadge: "Simulated Demo Payment • Authorized Test Cards Only",
         cardHolderLabel: "Cardholder Name",
-        cardNumberLabel: "Fake Card Number",
+        cardNumberLabel: "Card Number",
         cardExpiryLabel: "Expiry (MM/YY)",
         cardCvvLabel: "CVV",
         payFakeCardBtn: "Pay Simulated Deposit ($2,500)",
-        cardProcessingText: "Authorizing fake demo card...",
-        cardSuccessTitle: "Demo Payment Approved!",
+        cardProcessingText: "Authorizing card...",
+        cardSuccessTitle: "Payment Approved!",
         cardSuccessDesc: "Simulated deposit of $2,500 approved for {car} using {brand} ({masked}). No real money was charged.",
-        cardInvalidError: "Declined: Enter one of the exact approved fake demo cards (number, expiry, CVV, and holder name).",
-        fillDemoCardBtn: "Autofill Demo Card #1",
+        cardInvalidError: "Card declined. Please check the card number, expiry date, CVV, and cardholder name.",
 
         // Compare & Saved & List Modals
         compareLabel: "Compare ({count}/3):",
@@ -334,19 +332,17 @@ export const DICT = {
         requestConfirmedDesc: "قام مستشار أبيكس موتورز بتسجيل طلبك لسيارة {car} وسيتواصل معك خلال 15 دقيقة.",
 
         // Fake Card Checkout
-        buyWithFakeCard: "دفع تجريبي ببطاقة وهمية",
-        fakeCardBadge: "محاكاة دفع تجريبية • يقبل بطاقات وهمية محددة فقط",
-        allowedCardsHint: "استخدم إحدى البطاقات الوهمية المعتمدة أدناه:",
+        buyWithFakeCard: "دفع تجريبي بالبطاقة",
+        fakeCardBadge: "محاكاة دفع تجريبية • بطاقات اختبار معتمدة فقط",
         cardHolderLabel: "اسم حامل البطاقة",
-        cardNumberLabel: "رقم البطاقة الوهمية",
+        cardNumberLabel: "رقم البطاقة",
         cardExpiryLabel: "الانتهاء (MM/YY)",
         cardCvvLabel: "رمز CVV",
         payFakeCardBtn: "إتمام الدفع التجريبي ($2,500)",
-        cardProcessingText: "جاري التحقق من البطاقة التجريبية...",
-        cardSuccessTitle: "تمت الموافقة على الدفع التجريبي!",
+        cardProcessingText: "جاري التحقق من البطاقة...",
+        cardSuccessTitle: "تمت الموافقة على الدفع!",
         cardSuccessDesc: "تمت محاكاة دفع عربون بقيمة $2,500 لسيارة {car} عبر {brand} ({masked}). لم يتم خصم أي أموال حقيقية.",
-        cardInvalidError: "مرفوضة: أدخل بيانات إحدى البطاقات الوهمية المعتمدة بدقة (الرقم، الانتهاء، CVV، والاسم).",
-        fillDemoCardBtn: "تعبئة البطاقة التجريبية #1",
+        cardInvalidError: "تم رفض البطاقة. تأكد من رقم البطاقة وتاريخ الانتهاء ورمز CVV واسم حامل البطاقة.",
 
         // Compare & Saved & List Modals
         compareLabel: "المقارنة ({count}/3):",
