@@ -6,6 +6,7 @@ import {
     toggleFavoriteId,
     resetFilters
 } from '../state/store.js';
+import { ALLOWED_FAKE_CARDS, validateFakeCard } from '../data/fake-cards.js';
 import { t } from '../i18n/translator.js';
 import { showToast } from '../utils/toast.js';
 
@@ -218,8 +219,8 @@ export function mountModals(onStateChange) {
                     </div>
                 </div>
 
-                <!-- Right Column: Financing + Inquiry -->
-                <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6 bg-white">
+                <!-- Right Column: Financing + Inquiry + Fake Card Checkout -->
+                <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col space-y-6 bg-white">
                     <div class="bg-apex-950 text-white rounded-2xl p-5 shadow-lg">
                         <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
                             <span class="text-xs font-bold uppercase tracking-wider text-blue-400">${t('paymentEstimator')}</span>
@@ -288,6 +289,91 @@ export function mountModals(onStateChange) {
                             </p>
                         </div>
                     </div>
+
+                    <!-- FAKE ANIMATED CREDIT CARD CHECKOUT -->
+                    <div class="border-t border-slate-200 pt-5 space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h4 class="font-display text-sm font-bold text-slate-900">${t('buyWithFakeCard')}</h4>
+                                <p class="text-[11px] text-amber-700 font-medium">${t('fakeCardBadge')}</p>
+                            </div>
+                            <button type="button" id="autofill-fake-card" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition-colors">
+                                ${t('fillDemoCardBtn')}
+                            </button>
+                        </div>
+
+                        <!-- 3D Flipping Fake Card Visual -->
+                        <div class="card-3d-scene w-full max-w-sm mx-auto">
+                            <div id="fake-card-3d" class="card-3d-inner w-full aspect-[1.6/1]">
+                                <div id="fake-card-front" class="card-face absolute inset-0 rounded-2xl bg-gradient-to-br ${ALLOWED_FAKE_CARDS[0].gradient} text-white p-5 shadow-xl flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2 py-0.5 rounded bg-white/15 text-[10px] font-bold tracking-wider uppercase">DEMO CARD</span>
+                                        <span id="preview-card-brand" class="font-display font-extrabold text-sm tracking-widest">VISA</span>
+                                    </div>
+                                    <div id="preview-card-number" class="font-mono text-base sm:text-lg tracking-widest text-white/95" dir="ltr">
+                                        •••• •••• •••• 0001
+                                    </div>
+                                    <div class="flex items-end justify-between text-xs">
+                                        <div>
+                                            <span class="block text-[9px] uppercase text-white/60">${t('cardHolderLabel')}</span>
+                                            <span id="preview-card-holder" class="font-semibold tracking-wide uppercase">TARIQ AL-MANSOOR</span>
+                                        </div>
+                                        <div class="text-end" dir="ltr">
+                                            <span class="block text-[9px] uppercase text-white/60">EXP</span>
+                                            <span id="preview-card-exp" class="font-mono font-semibold">12/28</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card-face card-face-back absolute inset-0 rounded-2xl bg-gradient-to-br from-slate-800 via-slate-900 to-black text-white shadow-xl flex flex-col justify-between overflow-hidden">
+                                    <div class="w-full h-9 bg-slate-950 mt-5"></div>
+                                    <div class="px-5">
+                                        <span class="block text-[10px] uppercase tracking-wider text-slate-400 mb-1">CVV</span>
+                                        <div class="bg-white text-slate-900 font-mono font-bold text-sm px-3 py-1.5 rounded text-end" dir="ltr">
+                                            <span id="preview-card-cvv">424</span>
+                                        </div>
+                                    </div>
+                                    <div class="px-5 pb-4 flex items-center justify-between text-[10px] text-slate-400">
+                                        <span>APEX SIMULATED GATEWAY</span>
+                                        <span>NO REAL CHARGE</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600 space-y-1">
+                            <p class="font-semibold text-slate-800">${t('allowedCardsHint')}</p>
+                            <div class="font-mono text-[10px] space-y-0.5" dir="ltr">
+                                <div>1) 4532 0151 1283 0001 • Exp 12/28 • CVV 424 • TARIQ AL-MANSOOR</div>
+                                <div>2) 5412 7512 3412 0002 • Exp 09/29 • CVV 888 • NADIA HADDAD</div>
+                                <div>3) 3782 8224 6310 0003 • Exp 06/28 • CVV 1004 • DEVON PATEL</div>
+                            </div>
+                        </div>
+
+                        <form id="fake-card-form" class="space-y-3">
+                            <input type="text" id="fc-holder" required placeholder="${t('cardHolderLabel')}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm uppercase focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                            <input type="text" id="fc-number" required placeholder="${t('cardNumberLabel')}" dir="ltr" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                            <div class="grid grid-cols-2 gap-3">
+                                <input type="text" id="fc-expiry" required placeholder="${t('cardExpiryLabel')}" maxlength="5" dir="ltr" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                                <input type="text" id="fc-cvv" required placeholder="${t('cardCvvLabel')}" maxlength="4" dir="ltr" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                            </div>
+                            <p id="fc-error" class="hidden text-xs font-semibold text-rose-600"></p>
+                            <button type="submit" id="fc-submit-btn" class="w-full py-3 px-5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-credit-card"></i>
+                                <span>${t('payFakeCardBtn')}</span>
+                            </button>
+                        </form>
+
+                        <div id="fc-processing" class="hidden text-center py-4 text-xs font-semibold text-blue-600">
+                            <i class="fa-solid fa-spinner fa-spin me-1.5"></i> ${t('cardProcessingText')}
+                        </div>
+
+                        <div id="fc-success" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center space-y-1.5">
+                            <div class="text-emerald-600 text-xl"><i class="fa-solid fa-circle-check"></i></div>
+                            <h5 class="font-display font-bold text-slate-900 text-sm">${t('cardSuccessTitle')}</h5>
+                            <p id="fc-success-msg" class="text-xs text-slate-600"></p>
+                        </div>
+                    </div>
                 </div>
             </div>
         `;
@@ -322,6 +408,79 @@ export function mountModals(onStateChange) {
             document.getElementById('test-drive-form').classList.add('hidden');
             document.getElementById('inquiry-confirmation').classList.remove('hidden');
             showToast(t('toastInquirySent'), 'success');
+        });
+
+        const card3d = document.getElementById('fake-card-3d');
+        const cardFront = document.getElementById('fake-card-front');
+        const fcHolder = document.getElementById('fc-holder');
+        const fcNumber = document.getElementById('fc-number');
+        const fcExpiry = document.getElementById('fc-expiry');
+        const fcCvv = document.getElementById('fc-cvv');
+        const fcError = document.getElementById('fc-error');
+
+        const syncCardPreview = () => {
+            const digits = (fcNumber.value || '').replace(/\D/g, '');
+            const matchPreset = ALLOWED_FAKE_CARDS.find(c => c.number.startsWith(digits) && digits.length >= 4);
+
+            if (matchPreset) {
+                document.getElementById('preview-card-brand').textContent = matchPreset.brand;
+                cardFront.className = `card-face absolute inset-0 rounded-2xl bg-gradient-to-br ${matchPreset.gradient} text-white p-5 shadow-xl flex flex-col justify-between`;
+            }
+
+            document.getElementById('preview-card-number').textContent = fcNumber.value.trim() || '•••• •••• •••• 0001';
+            document.getElementById('preview-card-holder').textContent = (fcHolder.value || 'TARIQ AL-MANSOOR').toUpperCase();
+            document.getElementById('preview-card-exp').textContent = fcExpiry.value.trim() || '12/28';
+            document.getElementById('preview-card-cvv').textContent = fcCvv.value.trim() || '424';
+        };
+
+        fcHolder.addEventListener('input', syncCardPreview);
+        fcNumber.addEventListener('input', syncCardPreview);
+        fcExpiry.addEventListener('input', syncCardPreview);
+        fcCvv.addEventListener('input', syncCardPreview);
+        fcCvv.addEventListener('focus', () => card3d.classList.add('is-flipped'));
+        fcCvv.addEventListener('blur', () => card3d.classList.remove('is-flipped'));
+
+        document.getElementById('autofill-fake-card')?.addEventListener('click', () => {
+            const preset = ALLOWED_FAKE_CARDS[0];
+            fcHolder.value = preset.holder;
+            fcNumber.value = preset.number.replace(/(.{4})/g, '$1 ').trim();
+            fcExpiry.value = preset.expiry;
+            fcCvv.value = preset.cvv;
+            fcError.classList.add('hidden');
+            syncCardPreview();
+        });
+
+        document.getElementById('fake-card-form')?.addEventListener('submit', e => {
+            e.preventDefault();
+            const check = validateFakeCard({
+                holder: fcHolder.value,
+                number: fcNumber.value,
+                expiry: fcExpiry.value,
+                cvv: fcCvv.value
+            });
+
+            if (!check.valid) {
+                fcError.textContent = t('cardInvalidError');
+                fcError.classList.remove('hidden');
+                return;
+            }
+
+            fcError.classList.add('hidden');
+            document.getElementById('fake-card-form').classList.add('hidden');
+            document.getElementById('fc-processing').classList.remove('hidden');
+            card3d.classList.add('card-processing');
+
+            setTimeout(() => {
+                card3d.classList.remove('card-processing');
+                document.getElementById('fc-processing').classList.add('hidden');
+                document.getElementById('fc-success-msg').textContent = t('cardSuccessDesc', {
+                    car: `${car.year} ${car.make} ${car.model}`,
+                    brand: check.card.brand,
+                    masked: check.card.masked
+                });
+                document.getElementById('fc-success').classList.remove('hidden');
+                showToast(t('cardSuccessTitle'), 'success');
+            }, 1200);
         });
 
         recalc();
