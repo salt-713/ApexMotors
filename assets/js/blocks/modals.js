@@ -290,37 +290,32 @@ export function mountModals(onStateChange) {
                         </div>
                     </div>
 
-                    <!-- FAKE ANIMATED CREDIT CARD CHECKOUT -->
+                    <!-- FAKE ANIMATED CREDIT CARD CHECKOUT (CARD DETAILS HIDDEN ON UI) -->
                     <div class="border-t border-slate-200 pt-5 space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <div>
-                                <h4 class="font-display text-sm font-bold text-slate-900">${t('buyWithFakeCard')}</h4>
-                                <p class="text-[11px] text-amber-700 font-medium">${t('fakeCardBadge')}</p>
-                            </div>
-                            <button type="button" id="autofill-fake-card" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition-colors">
-                                ${t('fillDemoCardBtn')}
-                            </button>
+                        <div>
+                            <h4 class="font-display text-sm font-bold text-slate-900">${t('buyWithFakeCard')}</h4>
+                            <p class="text-[11px] text-amber-700 font-medium">${t('fakeCardBadge')}</p>
                         </div>
 
-                        <!-- 3D Flipping Fake Card Visual -->
+                        <!-- 3D Flipping Card Visual -->
                         <div class="card-3d-scene w-full max-w-sm mx-auto">
                             <div id="fake-card-3d" class="card-3d-inner w-full aspect-[1.6/1]">
-                                <div id="fake-card-front" class="card-face absolute inset-0 rounded-2xl bg-gradient-to-br ${ALLOWED_FAKE_CARDS[0].gradient} text-white p-5 shadow-xl flex flex-col justify-between">
+                                <div id="fake-card-front" class="card-face absolute inset-0 rounded-2xl bg-gradient-to-br from-slate-800 via-slate-900 to-black text-white p-5 shadow-xl flex flex-col justify-between">
                                     <div class="flex items-center justify-between">
-                                        <span class="px-2 py-0.5 rounded bg-white/15 text-[10px] font-bold tracking-wider uppercase">DEMO CARD</span>
-                                        <span id="preview-card-brand" class="font-display font-extrabold text-sm tracking-widest">VISA</span>
+                                        <span class="px-2 py-0.5 rounded bg-white/15 text-[10px] font-bold tracking-wider uppercase">APEX PAY</span>
+                                        <span id="preview-card-brand" class="font-display font-extrabold text-sm tracking-widest">CARD</span>
                                     </div>
                                     <div id="preview-card-number" class="font-mono text-base sm:text-lg tracking-widest text-white/95" dir="ltr">
-                                        •••• •••• •••• 0001
+                                        •••• •••• •••• ••••
                                     </div>
                                     <div class="flex items-end justify-between text-xs">
                                         <div>
                                             <span class="block text-[9px] uppercase text-white/60">${t('cardHolderLabel')}</span>
-                                            <span id="preview-card-holder" class="font-semibold tracking-wide uppercase">TARIQ AL-MANSOOR</span>
+                                            <span id="preview-card-holder" class="font-semibold tracking-wide uppercase">CARDHOLDER</span>
                                         </div>
                                         <div class="text-end" dir="ltr">
                                             <span class="block text-[9px] uppercase text-white/60">EXP</span>
-                                            <span id="preview-card-exp" class="font-mono font-semibold">12/28</span>
+                                            <span id="preview-card-exp" class="font-mono font-semibold">MM/YY</span>
                                         </div>
                                     </div>
                                 </div>
@@ -330,23 +325,14 @@ export function mountModals(onStateChange) {
                                     <div class="px-5">
                                         <span class="block text-[10px] uppercase tracking-wider text-slate-400 mb-1">CVV</span>
                                         <div class="bg-white text-slate-900 font-mono font-bold text-sm px-3 py-1.5 rounded text-end" dir="ltr">
-                                            <span id="preview-card-cvv">424</span>
+                                            <span id="preview-card-cvv">•••</span>
                                         </div>
                                     </div>
                                     <div class="px-5 pb-4 flex items-center justify-between text-[10px] text-slate-400">
-                                        <span>APEX SIMULATED GATEWAY</span>
-                                        <span>NO REAL CHARGE</span>
+                                        <span>APEX DEMO TERMINAL</span>
+                                        <span>SIMULATION</span>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600 space-y-1">
-                            <p class="font-semibold text-slate-800">${t('allowedCardsHint')}</p>
-                            <div class="font-mono text-[10px] space-y-0.5" dir="ltr">
-                                <div>1) 4532 0151 1283 0001 • Exp 12/28 • CVV 424 • TARIQ AL-MANSOOR</div>
-                                <div>2) 5412 7512 3412 0002 • Exp 09/29 • CVV 888 • NADIA HADDAD</div>
-                                <div>3) 3782 8224 6310 0003 • Exp 06/28 • CVV 1004 • DEVON PATEL</div>
                             </div>
                         </div>
 
@@ -427,10 +413,10 @@ export function mountModals(onStateChange) {
                 cardFront.className = `card-face absolute inset-0 rounded-2xl bg-gradient-to-br ${matchPreset.gradient} text-white p-5 shadow-xl flex flex-col justify-between`;
             }
 
-            document.getElementById('preview-card-number').textContent = fcNumber.value.trim() || '•••• •••• •••• 0001';
-            document.getElementById('preview-card-holder').textContent = (fcHolder.value || 'TARIQ AL-MANSOOR').toUpperCase();
-            document.getElementById('preview-card-exp').textContent = fcExpiry.value.trim() || '12/28';
-            document.getElementById('preview-card-cvv').textContent = fcCvv.value.trim() || '424';
+            document.getElementById('preview-card-number').textContent = fcNumber.value.trim() || '•••• •••• •••• ••••';
+            document.getElementById('preview-card-holder').textContent = (fcHolder.value || 'CARDHOLDER').toUpperCase();
+            document.getElementById('preview-card-exp').textContent = fcExpiry.value.trim() || 'MM/YY';
+            document.getElementById('preview-card-cvv').textContent = fcCvv.value.trim() || '•••';
         };
 
         fcHolder.addEventListener('input', syncCardPreview);
@@ -439,239 +425,3 @@ export function mountModals(onStateChange) {
         fcCvv.addEventListener('input', syncCardPreview);
         fcCvv.addEventListener('focus', () => card3d.classList.add('is-flipped'));
         fcCvv.addEventListener('blur', () => card3d.classList.remove('is-flipped'));
-
-        document.getElementById('autofill-fake-card')?.addEventListener('click', () => {
-            const preset = ALLOWED_FAKE_CARDS[0];
-            fcHolder.value = preset.holder;
-            fcNumber.value = preset.number.replace(/(.{4})/g, '$1 ').trim();
-            fcExpiry.value = preset.expiry;
-            fcCvv.value = preset.cvv;
-            fcError.classList.add('hidden');
-            syncCardPreview();
-        });
-
-        document.getElementById('fake-card-form')?.addEventListener('submit', e => {
-            e.preventDefault();
-            const check = validateFakeCard({
-                holder: fcHolder.value,
-                number: fcNumber.value,
-                expiry: fcExpiry.value,
-                cvv: fcCvv.value
-            });
-
-            if (!check.valid) {
-                fcError.textContent = t('cardInvalidError');
-                fcError.classList.remove('hidden');
-                return;
-            }
-
-            fcError.classList.add('hidden');
-            document.getElementById('fake-card-form').classList.add('hidden');
-            document.getElementById('fc-processing').classList.remove('hidden');
-            card3d.classList.add('card-processing');
-
-            setTimeout(() => {
-                card3d.classList.remove('card-processing');
-                document.getElementById('fc-processing').classList.add('hidden');
-                document.getElementById('fc-success-msg').textContent = t('cardSuccessDesc', {
-                    car: `${car.year} ${car.make} ${car.model}`,
-                    brand: check.card.brand,
-                    masked: check.card.masked
-                });
-                document.getElementById('fc-success').classList.remove('hidden');
-                showToast(t('cardSuccessTitle'), 'success');
-            }, 1200);
-        });
-
-        recalc();
-        document.getElementById('vehicle-modal').classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function openCompare() {
-        const { compareList } = getState();
-        if (compareList.length < 2) {
-            showToast(t('toastMinCompare'), 'warning');
-            return;
-        }
-        const vehicles = getAllVehicles();
-        const selectedCars = compareList.map(id => vehicles.find(v => v.id === id)).filter(Boolean);
-
-        const specs = [
-            { label: t('price'), render: c => `<span class="font-display font-extrabold text-lg text-slate-900" dir="ltr">$${c.price.toLocaleString()}</span>` },
-            { label: t('specMileage'), render: c => `${c.mileage.toLocaleString()} ${t('mi')}` },
-            { label: t('bodyStyle'), render: c => c.category },
-            { label: t('specPowertrain'), render: c => `<span dir="ltr">${c.engine}</span>` },
-            { label: t('specOutput'), render: c => `<strong dir="ltr">${c.horsepower}</strong>` },
-            { label: t('specDrivetrain'), render: c => (getLang() === 'ar' && c.drivetrainAr ? c.drivetrainAr : c.drivetrain) },
-            { label: t('transmission'), render: c => (getLang() === 'ar' && c.transmissionAr ? c.transmissionAr : c.transmission) },
-            { label: t('specEfficiency'), render: c => `<span dir="ltr">${c.mpg}</span>` },
-            { label: t('specExterior'), render: c => (getLang() === 'ar' && c.exteriorColorAr ? c.exteriorColorAr : c.exteriorColor) }
-        ];
-
-        document.getElementById('compare-modal-body').innerHTML = `
-            <table class="w-full text-start border-collapse min-w-[600px]">
-                <thead>
-                    <tr>
-                        <th class="p-3 w-40 text-xs font-bold uppercase tracking-wider text-slate-400 align-bottom text-start">${t('specification')}</th>
-                        ${selectedCars.map(car => `
-                            <th class="p-3 align-top text-start">
-                                <div class="rounded-xl overflow-hidden aspect-[16/10] bg-slate-900 mb-3">
-                                    <img src="${car.image}" alt="${car.model}" class="w-full h-full object-cover">
-                                </div>
-                                <span class="text-xs font-bold text-blue-600 uppercase">${car.year} ${car.make}</span>
-                                <h4 class="font-display text-base font-bold text-slate-900">${car.model}</h4>
-                            </th>
-                        `).join('')}
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-200 text-sm">
-                    ${specs.map(s => `
-                        <tr class="hover:bg-slate-50">
-                            <td class="p-3.5 font-semibold text-slate-500 text-xs uppercase tracking-wider">${s.label}</td>
-                            ${selectedCars.map(car => `<td class="p-3.5 text-slate-800">${s.render(car)}</td>`).join('')}
-                        </tr>
-                    `).join('')}
-                    <tr>
-                        <td class="p-3.5"></td>
-                        ${selectedCars.map(car => `
-                            <td class="p-3.5">
-                                <button data-pick-car="${car.id}" class="pick-compare-car w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors">
-                                    ${t('selectVehicle')}
-                                </button>
-                            </td>
-                        `).join('')}
-                    </tr>
-                </tbody>
-            </table>
-        `;
-
-        document.querySelectorAll('.pick-compare-car').forEach(btn => {
-            btn.addEventListener('click', () => {
-                closeModal('compare-modal');
-                openVehicle(Number(btn.dataset.pickCar));
-            });
-        });
-
-        document.getElementById('compare-modal').classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function openFavorites() {
-        const { favorites } = getState();
-        const vehicles = getAllVehicles();
-        const body = document.getElementById('favorites-modal-body');
-
-        if (favorites.length === 0) {
-            body.innerHTML = `
-                <div class="text-center py-10">
-                    <i class="fa-regular fa-heart text-4xl text-slate-300 mb-3"></i>
-                    <p class="font-display font-bold text-slate-800">${t('noSavedTitle')}</p>
-                    <p class="text-xs text-slate-500 mt-1">${t('noSavedDesc')}</p>
-                </div>
-            `;
-        } else {
-            body.innerHTML = favorites.map(id => {
-                const car = vehicles.find(v => v.id === id);
-                if (!car) return '';
-                return `
-                    <div class="flex items-center justify-between gap-4 p-3 rounded-2xl border border-slate-200 hover:bg-slate-50 transition-colors">
-                        <div class="flex items-center gap-3.5">
-                            <img src="${car.image}" alt="${car.model}" class="w-20 h-14 rounded-xl object-cover bg-slate-900">
-                            <div>
-                                <h4 class="font-display font-bold text-sm text-slate-900">${car.year} ${car.make} ${car.model}</h4>
-                                <p class="text-xs text-slate-500">${car.mileage.toLocaleString()} ${t('mi')} • $${car.price.toLocaleString()}</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button data-view-fav="${car.id}" class="view-fav-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-blue-600 transition-colors">
-                                ${t('view')}
-                            </button>
-                            <button data-del-fav="${car.id}" class="del-fav-btn p-2 text-slate-400 hover:text-rose-500" aria-label="Remove">
-                                <i class="fa-solid fa-trash-can text-xs"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            body.querySelectorAll('.view-fav-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    closeModal('favorites-modal');
-                    openVehicle(Number(btn.dataset.viewFav));
-                });
-            });
-
-            body.querySelectorAll('.del-fav-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const id = Number(btn.dataset.delFav);
-                    const car = vehicles.find(v => v.id === id);
-                    toggleFavoriteId(id);
-                    if (car) showToast(t('toastRemovedSaved', { car: `${car.make} ${car.model}` }), 'info');
-                    if (typeof onStateChange === 'function') onStateChange();
-                    openFavorites();
-                });
-            });
-        }
-
-        document.getElementById('favorites-modal').classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function openListCar() {
-        document.getElementById('list-car-modal').classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-    }
-
-    document.getElementById('list-car-form')?.addEventListener('submit', e => {
-        e.preventDefault();
-        const year = parseInt(document.getElementById('list-year').value, 10);
-        const category = document.getElementById('list-category').value;
-        const make = document.getElementById('list-make').value.trim();
-        const model = document.getElementById('list-model').value.trim();
-        const price = parseInt(document.getElementById('list-price').value, 10);
-        const mileage = parseInt(document.getElementById('list-mileage').value, 10);
-        const fuel = document.getElementById('list-fuel').value;
-
-        const newCar = {
-            id: Date.now(),
-            year,
-            make,
-            model,
-            category,
-            price,
-            mileage,
-            fuel,
-            fuelAr: fuel === 'Electric' ? 'كهربائية' : fuel === 'Hybrid' ? 'هايبرد' : 'بنزين',
-            transmission: fuel === 'Electric' ? 'Direct Drive' : 'Automatic',
-            transmissionAr: fuel === 'Electric' ? 'دفع مباشر' : 'أوتوماتيك',
-            badge: 'New Arrival',
-            badgeAr: 'وصل حديثاً',
-            badgeColor: 'bg-indigo-600',
-            image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=80',
-            engine: fuel === 'Electric' ? 'Dual-Motor EV' : 'Turbocharged Powertrain',
-            horsepower: '420 hp',
-            mpg: fuel === 'Electric' ? '310 mi Range' : '22 City / 29 Hwy',
-            drivetrain: 'All-Wheel Drive',
-            drivetrainAr: 'دفع كلي',
-            vin: 'APX' + Math.floor(10000000000000 + Math.random() * 90000000000000),
-            exteriorColor: 'Metallic Obsidian',
-            exteriorColorAr: 'أسود أوبسيديان ميتاليك',
-            features: ['Apex 150-Point Certified', 'Clean Title Verified', 'Premium Leather Interior', 'Navigation & Apple CarPlay'],
-            featuresAr: ['فحص أبيكس 150 نقطة', 'سجل ملكية نظيف وموثق', 'مقصورة جلدية فاخرة', 'نظام ملاحة وأبل كاربلاي']
-        };
-
-        addCustomVehicle(newCar);
-        resetFilters();
-        closeModal('list-car-modal');
-        showToast(t('toastListingLive', { car: `${year} ${make} ${model}` }), 'success');
-        if (typeof onStateChange === 'function') onStateChange();
-    });
-
-    window.ApexModals = {
-        openVehicle,
-        openCompare,
-        openFavorites,
-        openListCar
-    };
-}
